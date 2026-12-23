@@ -4,6 +4,22 @@ Play it here: https://indiefarmer-game.vercel.app
 
 IndieFarmer is a companion planting game built for CrackleHacks 2026, Plants theme. Some plants are friends and help each other grow. Some plants are enemies and hurt each other. Plant seeds, water them, watch the roots underground, fill orders, earn coins, unlock new seeds, defend the garden, and make the healthiest garden you can.
 
+## Screenshots
+
+![IndieFarmer title screen](screenshots/title.jpg)
+
+![IndieFarmer gameplay](screenshots/gameplay.jpg)
+
+![Underground roots showing plant friends and enemies](screenshots/underground-roots.jpg)
+
+## Tech
+
+- HTML, CSS, and vanilla JavaScript
+- Canvas-free DOM and SVG game rendering
+- Web Audio API sound effects
+- Vercel hosting
+- No build step and no login needed to play
+
 ## How to play
 
 - WASD or arrow keys: move
@@ -66,3 +82,9 @@ Sources: Old Farmer's Almanac companion planting guide, Royal Horticultural Soci
 AI tools helped with coding assistance, debugging, feedback, and concept images.
 I directed the design, supplied references, tested gameplay, and made final decisions.
 Plant facts were simplified for a kids game and should not replace real gardening advice.
+
+## License
+
+The original code in this repository is available under the MIT License. See [LICENSE](LICENSE).
+
+The MIT License applies to the original code only. Supplied, third-party, and copyrighted images, characters, music, and sound effects remain the property of their respective owners and are not licensed for reuse.
