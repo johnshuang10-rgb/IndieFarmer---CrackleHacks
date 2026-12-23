@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f28c28">
+  <meta name="description" content="IndieFarmer. Plant friends together, keep enemies apart. A companion planting game by Johnson Huang.">
+  <title>IndieFarmer</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="preload" href="/assets/background.webp" as="image" type="image/webp">
+  <link rel="preload" href="/assets/darwin/idle.webp?v=4" as="image" type="image/webp">
+  <link rel="preload" href="/assets/darwin/step.webp?v=4" as="image" type="image/webp">
+  <link rel="preload" href="/assets/darwin/crouch.webp?v=4" as="image" type="image/webp">
+  <link rel="preload" href="/assets/darwin/leap.webp?v=4" as="image" type="image/webp">
+  <link rel="preload" href="/assets/darwin/angry.webp?v=3" as="image" type="image/webp">
+  <link rel="preload" href="/assets/darwin/callout-omg-new.webp?v=102" as="image" type="image/webp">
+  <link rel="preload" href="/assets/darwin/callout-aura.webp?v=102" as="image" type="image/webp">
+  <link rel="preload" href="/assets/darwin/callout-mission.webp?v=102" as="image" type="image/webp">
+  <link rel="preload" href="/assets/darwin/callout-kill.webp?v=102" as="image" type="image/webp">
+  <link rel="preload" href="/assets/darwin/callout-shocked.webp?v=102" as="image" type="image/webp">
+  <link rel="preload" href="/assets/darwin/jump-grin.webp?v=3" as="image" type="image/webp">
+  <link rel="preload" href="/assets/darwin/pose-buff.webp?v=3" as="image" type="image/webp">
+  <link rel="preload" href="/assets/darwin/walk-0.webp?v=3" as="image" type="image/webp">
+  <link rel="preload" href="/assets/darwin/walk-1.webp?v=3" as="image" type="image/webp">
+  <link rel="preload" href="/assets/darwin/walk-2.webp?v=3" as="image" type="image/webp">
+  <link rel="preload" href="/assets/darwin/walk-3.webp?v=3" as="image" type="image/webp">
+  <link rel="preload" href="/assets/darwin/walk-4.webp?v=3" as="image" type="image/webp">
+  <link rel="preload" href="/assets/darwin/walk-5.webp?v=3" as="image" type="image/webp">
+  <link rel="preload" href="/assets/darwin/sprout.webp" as="image" type="image/webp">
+  <link rel="preload" href="/assets/darwin/inventory-v3.webp" as="image" type="image/webp">
+  <link rel="stylesheet" href="/styles.css?v=102">
+</head>
+<body>
+  <main class="game" id="game" aria-label="Sunset Path game. Use W A S D to move, Space to jump, and click to plant a sprout.">
+    <img
+      class="game-background"
+      src="/assets/background.webp"
+      alt="A dirt path through green hills and pine trees leading toward a large setting sun."
+      draggable="false"
+    >
+    <div class="soil-layer" id="soilLayer" aria-hidden="true"></div>
+    <svg class="root-layer" id="rootLayer" aria-hidden="true"></svg>
+    <div class="plants" id="plants" aria-hidden="true"></div>
+    <div class="character-shadow" id="characterShadow" aria-hidden="true"></div>
+    <div class="character" id="character">
+      <img
+        class="character-pose"
+        id="characterPose"
+        src="/assets/darwin/idle.webp?v=4"
+        alt="Darwin Watterson"
+        draggable="false"
+      >
+      <img class="held-sword" id="heldSword" src="/assets/darwin/sword.webp" alt="" draggable="false" hidden>
+      <img class="held-sprout" id="heldSprout" src="/assets/darwin/sprout.webp" alt="" draggable="false" hidden>
+      <img class="callout" id="callout" src="/assets/darwin/callout-omg-new.webp?v=102" alt="" draggable="false" hidden>
+    </div>
+
+    <div class="inventory" id="inventory" aria-label="Inventory">
+      <img class="inventory-art" src="/assets/darwin/inventory-v3.webp" alt="" draggable="false">
+      <div class="hud-armor" id="hudArmor" aria-label="Armor"></div>
+      <div class="hud-hearts" id="hudHearts" aria-label="Health"></div>
+      <div class="hud-hunger" id="hudHunger" aria-label="Hunger"></div>
+      <img class="inv-sprout" id="invSprout" src="/assets/darwin/sprout.webp" alt="" draggable="false">
+      <span class="inv-count" id="invCount">24</span>
+      <img class="inv-sword" id="invSword" src="/assets/darwin/sword.webp" alt="" draggable="false">
+      <div class="inv-selection" id="invSelection" aria-hidden="true"></div>
+      <div class="inv-slots"><button type="button" class="inv-slot" data-slot="0" aria-label="Inventory slot 1"></button><button type="button" class="inv-slot" data-slot="1" aria-label="Inventory slot 2"></button><button type="button" class="inv-slot" data-slot="2" aria-label="Inventory slot 3"></button><button type="button" class="inv-slot" data-slot="3" aria-label="Inventory slot 4"></button><button type="button" class="inv-slot" data-slot="4" aria-label="Inventory slot 5"></button><button type="button" class="inv-slot" data-slot="5" aria-label="Inventory slot 6"></button><button type="button" class="inv-slot" data-slot="6" aria-label="Inventory slot 7"></button><button type="button" class="inv-slot" data-slot="7" aria-label="Inventory slot 8"></button><button type="button" class="inv-slot" data-slot="8" aria-label="Inventory slot 9"></button></div>
+    </div>
+
+    <div class="weather-overlay" id="weatherOverlay" aria-hidden="true"></div>
+    <div class="garden-hud" id="gardenHud">
+      <img class="hud-sprout" src="/assets/darwin/sprout.webp" alt="" draggable="false">
+      <div class="hud-main">
+        <div class="hud-top"><span>Garden health</span><strong id="gardenScore">--</strong></div>
+        <div class="hud-meter"><div class="hud-meter-fill" id="gardenMeter"></div></div>
+      </div>
+      <div class="weather-badge" id="weatherBadge"><span id="weatherLabel">Golden sunset</span></div>
+    </div>
+    <div class="quest-box" id="questBox"></div>
+    <div class="yoshi-shadow" aria-hidden="true"></div>
+    <img class="yoshi-log" src="/assets/darwin/yoshi-log.webp" alt="" draggable="false">
+    <div class="musician-shadow" aria-hidden="true"></div>
+    <img class="musician" id="musician" src="/assets/darwin/link-musician.webp" alt="" draggable="false">
+    <div id="musicFrame" hidden></div>
+    <div class="garden-actions">
+      <button type="button" id="farmerGuideBtn">Mr. Om Nom</button>
+      <button type="button" id="guideButton">Garden guide</button>
+      <button type="button" id="rootsButton">Roots</button>
+      <button type="button" id="fixButton">Fix my garden</button>
+    </div>
+    <aside class="garden-guide" id="gardenGuide" hidden>
+      <h2>Happy garden guide</h2>
+      <p><strong>Friends grow faster together</strong></p>
+      <ul>
+        <li>Radish + Carrot: radish loosens the soil for carrot roots.</li>
+        <li>Carrot + Leek: leek smell hides carrots from carrot flies.</li>
+        <li>Corn + Radish: radish covers the ground and keeps weeds down.</li>
+        <li>Eggplant + Leek: leek helps keep hungry bugs away.</li>
+      </ul>
+      <p><strong>Enemies fight</strong></p>
+      <ul>
+        <li>Corn + Eggplant: both are very hungry and steal each other's food.</li>
+        <li>Same plant crowded together: roots compete for water and space.</li>
+      </ul>
+      <p><strong>Garden enemies</strong></p>
+      <ul>
+        <li>Caterpillar: crawls in and nibbles growing plants. Only the sword can scare it off.</li>
+        <li>Santa minion: flies down to steal popped vegetables. Only the sword can scare him off.</li>
+        <li>Drip Sponge: zigzags in fast and steals popped vegetables in 1 second. Only the sword can scare him off.</li>
+        <li>Big Mike: chunky slow stomper, drains growth and moisture, takes 2 sword hits.</li>
+        <li>Plankton: tiny and very fast, nibbles growing plants, drops extra coins when defeated.</li>
+        <li>Rat: runs fast and steals popped vegetables. Only the sword can scare it off.</li>
+        <li>Penguin: waddles in and stomps plants flat. Only the sword can scare it off.</li>
+        <li>Defend with the diamond sword in slot 7: select it so Darwin is holding it, then left-click to swing. Darwin lunges at the nearest enemy. Walking or jumping at enemies does not scare them, only the sword works.</li>
+      </ul>
+      <p><strong>Weather</strong></p>
+      <ul>
+        <li>Heatwave: eggplant and corn love it. Water radish and leek.</li>
+        <li>Drought: water everything. Corn roots go deepest.</li>
+        <li>Tornado: it wanders the path and rips up plants it touches. If it touches Darwin, he takes 1 point of damage, armor first, then health; he stays in place, with only a brief flash and shiver. It can only hurt him once every 1.2 seconds. Fight it with the sword, 3 hits breaks it apart.</li>
+        <li>Wildfire: flames catch dry plants and burn them down. Water with F to put fire out.</li>
+        <li>UFO abduction: the beam lifts plants away. Fight it with the sword, 3 hits sends it flying off.</li>
+        <li>Lightning storm: dark clouds and rain. A yellow circle warns you for 0.9 seconds, then lightning strikes there. Move Darwin out of the circle to dodge. If he stays in it, he takes 2 points of damage, armor first, then health; he stays in place, with only a brief flash and shiver. Plants in the circle get scorched and lose growth and moisture. Wet, freshly watered soil attracts strikes a little more, so do not stand in a soaked patch during a storm.</li>
+      </ul>
+      <p><strong>Seasons really matter</strong></p>
+      <ul>
+        <li>Spring: everything can grow. Showers water the garden. Radish, carrot, leek, potato and strawberry are happiest.</li>
+        <li>Summer: tomato, basil, eggplant, corn, beans, squash, cucumber and sunflower love the heat. Radish, leek and strawberry struggle hard, grow very slowly, and wilt unless you water them often.</li>
+        <li>Autumn: everything can still grow and harvests pay extra coins. Corn, tomato and cucumber grow slowly.</li>
+        <li>Winter: basil, tomato, cucumber, beans, sunflower, eggplant and corn cannot grow at all. They sleep pale under snow until spring, then wake up. Radish, leek, potato and carrot are hardy and still grow slowly. Squash and strawberry grow very slowly.</li>
+      </ul>
+      <p>Hover any plant to see if it is happy, struggling, or sleeping this season. Nights are darker and pests move faster.</p>
+      <p><strong>Vegetable quality</strong></p>
+      <ul>
+        <li>Same vegetables stack together in one slot, even with mixed quality. Green dots are good ones, pale dots are bad ones. Good ones are held, eaten and dropped first, then the bad ones. Hover a slot to see the split, like 3 good, 2 bad.</li>
+        <li>Happy vegetables grew with friends, good water and a good season. They look bright and bigger, pay more coins, and eating one gives extra hunger, a small heal and speed for 8 seconds.</li>
+        <li>Regular vegetables pay and feed the normal amount.</li>
+        <li>Frosty vegetables slept too long in winter. They look pale and smaller, pay fewer coins, feed less, and eating one makes Darwin shiver and move slower for 6 seconds.</li>
+        <li>Wilted vegetables were too hot, too dry, or fighting neighbours. They pay fewer coins, feed less, and eating one gives a stomach ache, slower movement and faster hunger for a bit.</li>
+        <li>Golden vegetables fill hunger, heal more, and give speed.</li>
+      </ul>
+      <p>Harvests pay 6 coins, more in autumn. Big plants and friend pairs pay bonus coins, and orders pay 30. Save up in the seed shop for new seeds, a Sackboy guard for the centre of the garden, a water tank, or a golden seed. Banana Sackboy keeps pests away half as often, Toilet Sackboy a third as often, and you can switch between them if you own both.</p>
+      <p><strong>Seeds and inventory</strong></p>
+      <ul>
+        <li>You start with 24 seeds. Harvesting a vegetable gives 2 seeds back. Completing an order gives 16 seeds, completing a quest gives 10 seeds, and defeated enemies sometimes drop seeds.</li>
+        <li>Running low? The seed shop sells a seed pack, plus 32 seeds for 15 coins.</li>
+        <li>Popped vegetables and dropped items show a 30 second countdown ring. Pick them up before it runs out or they puff away. Orange means under 10 seconds, red blinking means under 5.</li>
+        <li>Drag any hotbar item to another slot to swap it. Drag an item out of the hotbar onto the game to drop the whole stack at Darwin's feet. Shift drag drops just one. Q drops one of the selected item.</li>
+      </ul>
+      <p>Press E to choose a seed, click to plant, F to water nearby plants. Reach 90% garden health with at least 5 plants to win.</p>
+    </aside>
+
+    <div class="farmer-guide" id="farmerGuide" hidden>
+      <img id="farmerGuideImg" src="/assets/darwin/omnom-normal.webp" alt="" draggable="false">
+      <div class="farmer-guide-body">
+        <strong>Mr. Om Nom</strong>
+        <p id="farmerGuideText"></p>
+        <div class="farmer-guide-actions">
+          <button type="button" id="farmerGuideBack">Back</button>
+          <button type="button" id="farmerGuideNext">Next</button><span class="omnom-j-hint">Press J</span>
+        </div>
+      </div>
+    </div>
+    <img class="cursor-follower" id="cursorFollower" src="/assets/darwin/cursor.png?v=102" alt="" draggable="false" hidden>
+    <div class="wasted-screen" id="wastedScreen" hidden>
+      <img src="/assets/darwin/wasted.webp" alt="Wasted" draggable="false">
+      <button type="button" id="respawnBtn" hidden>Respawn</button>
+    </div>
+    <div class="farm-toast toast-pop" id="farmToast" hidden aria-live="polite"></div>
+
+    <div class="controls-hint" id="controlsHint" aria-label="Controls">
+      <span><kbd>WASD</kbd> move</span><span><kbd>Space</kbd> jump</span>
+      <span><kbd>F</kbd> water</span>
+      <span><kbd>E</kbd> seed</span><span><kbd>Click</kbd> plant / attack / eat</span>
+      <span><kbd>Q</kbd> drop</span><span><kbd>U</kbd> roots</span>
+    </div>
+
+    <div class="touch-controls" aria-label="Touch controls">
+      <div class="dpad" aria-label="Movement pad">
+        <button type="button" class="touch-button dpad-up" data-key="KeyW" aria-label="Move away">&#9650;</button>
+        <button type="button" class="touch-button dpad-left" data-key="KeyA" aria-label="Move left">&#9664;</button>
+        <button type="button" class="touch-button dpad-right" data-key="KeyD" aria-label="Move right">&#9654;</button>
+        <button type="button" class="touch-button dpad-down" data-key="KeyS" aria-label="Move toward camera">&#9660;</button>
+      </div>
+      <div class="touch-actions">
+        <button type="button" class="touch-button plant-button" data-key="SwordAttack" aria-label="Swing sword">SWORD</button>
+        <button type="button" class="touch-button jump-button" data-key="Space" aria-label="Jump">JUMP</button>
+      </div>
+    </div>
+  </main>
+  <script src="/fx.js?v=102"></script>
+  <script src="/game.js?v=102"></script>
+  <script src="/omnom.js?v=102"></script>
+  <script src="/extra.js?v=102"></script>
+</body>
+</html>

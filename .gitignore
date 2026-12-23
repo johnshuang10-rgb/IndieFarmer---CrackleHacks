@@ -1,0 +1,11 @@
+.DS_Store
+*.log
+.env
+.env.*
+node_modules/
+.vercel/
+demo/
+assets/originals/
+assets/generated/
+*.muse-github-snapshot-sync.json
+*.muse-github-snapshot-sync.json.tmp-*
